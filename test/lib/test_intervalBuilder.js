@@ -11,11 +11,13 @@ var check1, check2, now; // fixtures
 describe('intervalBuilder', function() {
 
   before(function(done) {
-    async.parallel([
-      function(cb) { Ping.collection.remove({ }, cb) },
-      function(cb) { Check.collection.remove({ }, cb) },
-      function(cb) { CheckEvent.collection.remove({ }, cb) },
-    ], done);
+    Promise.all([
+      Ping.deleteMany({}),
+      Check.deleteMany({}),
+      CheckEvent.deleteMany({})
+    ]).then(function() {
+      done();
+    }).catch(done);
   });
 
   before(function() {
@@ -145,10 +147,12 @@ describe('intervalBuilder', function() {
   });
   
   after(function(done) {
-    async.parallel([
-      function(cb) { Ping.collection.remove({ }, cb) },
-      function(cb) { Check.collection.remove({ }, cb) },
-      function(cb) { CheckEvent.collection.remove({ }, cb) },
-    ], done);
+    Promise.all([
+      Ping.deleteMany({}),
+      Check.deleteMany({}),
+      CheckEvent.deleteMany({})
+    ]).then(function() {
+      done();
+    }).catch(done);
   });
 });
